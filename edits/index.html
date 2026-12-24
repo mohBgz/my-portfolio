@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1, viewport-fit=cover"
+		/>
+		<title>Mohamed, short-form video editor</title>
+		<meta
+			name="claude:search"
+			content="A one-page showreel for a short-form video editor. Visitors watch a widescreen reel with sound and read what the editor offers. Dark blue and purple design with a scroll timeline. Also a video editing portfolio."
+		/>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<div id="playhead" aria-hidden="true"></div>
+		<main>
+			<nav aria-label="Sections" class="topbar">
+				<a href="#work">Work</a><a href="#about">Services</a
+				><a href="#tools">Tools</a><a href="#hire">Contact</a>
+			</nav>
+			<!-- Showreel -->
+			<section class="hero">
+				<div>
+					<h1>Videos that hold attention</h1>
+					<p>I’m Mohamed, a video editor with a focus on short-form content.</p>
+					<button id="play" hidden>▶ Watch with sound</button>
+					<a class="btn" href="#hire">Contact me</a>
+				</div>
+				<div class="frame" id="reel">Your showreel goes here</div>
+			</section>
+
+			<!-- Work -->
+			<section id="work"></section>
+
+			<!-- Services -->
+			<section id="about">
+				<h2>What I can do</h2>
+				<p>
+					Any kind of video, cut in my style: a clear opening, tight pacing and
+					readable captions. I’m based in Warsaw and work in English, French and
+					Arabic.
+				</p>
+				<div class="grid services">
+					<p>
+						<strong>Short-form</strong>Reels, TikToks, Shorts, talking heads and
+						teasers.
+					</p>
+					<p>
+						<strong>Long-form</strong>YouTube videos, interviews and recaps.
+					</p>
+					<p>
+						<strong>Motion graphics</strong>Animated text and simple explainers.
+					</p>
+					<p>
+						<strong>Color grading</strong>Clean, consistent color, including
+						S-Log and HLG.
+					</p>
+					<p>
+						<strong>Something else?</strong
+						><a href="#hire">Tell me your idea.</a>
+					</p>
+				</div>
+			</section>
+
+			<!-- Tools -->
+			<section id="tools">
+				<h2>Tools</h2>
+				<p>Adobe Suite and DaVinci Resolve.</p>
+				<div class="tools">
+					<span class="tool"
+						><img
+							src="logos/after-effects.svg"
+							alt=""
+							onerror="this.remove()"
+						/>After Effects</span
+					><span class="tool"
+						><img
+							src="logos/premiere-pro.svg"
+							alt=""
+							onerror="this.remove()"
+						/>Premiere Pro</span
+					><span class="tool"
+						><img
+							src="logos/photoshop.svg"
+							alt=""
+							onerror="this.remove()"
+						/>Photoshop</span
+					><span class="tool"
+						><img
+							src="logos/davinci-resolve.svg"
+							alt=""
+							onerror="this.remove()"
+						/>DaVinci Resolve</span
+					>
+				</div>
+			</section>
+
+			<!-- Socials -->
+			<section id="socials">
+				<h2>Check out my socials</h2>
+				<p>See more of my work:</p>
+				<p id="contact"></p>
+			</section>
+
+			<!-- Contact -->
+			<section id="hire">
+				<h2>Contact me</h2>
+				<p>Have footage you want edited? Email me and tell me your idea.</p>
+				<p>
+					<a class="btn" href="mailto:bouguezine.mohamed@gmail.com">Email me</a>
+				</p>
+				<p>bouguezine.mohamed@gmail.com</p>
+			</section>
+		</main>
+		<script src="script.js"></script>
+	</body>
+</html>
