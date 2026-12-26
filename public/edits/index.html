@@ -9,7 +9,7 @@
 		<title>Mohamed, short-form video editor</title>
 		<meta
 			name="claude:search"
-			content="A one-page showreel for a short-form video editor. Visitors watch a widescreen reel with sound and read what the editor offers. Dark blue and purple design with a scroll timeline. Also a video editing portfolio."
+			content="A one-page showreel for a short-form video editor. Visitors watch a widescreen reel by clicking its cover and read what the editor offers. Dark blue and purple design with a scroll timeline. Also a video editing portfolio."
 		/>
 		<link
 			href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap"
@@ -29,14 +29,23 @@
 				<div>
 					<h1>Videos that hold attention</h1>
 					<p>I’m Mohamed, a video editor with a focus on short-form content.</p>
-					<button id="play" hidden>▶ Watch with sound</button>
 					<a class="btn" href="#hire">Contact me</a>
 				</div>
-				<div class="frame" id="reel">Your showreel goes here</div>
+				<button
+					class="frame"
+					id="reel"
+					type="button"
+					aria-label="Play my showreel"
+				>
+					<img src="thumbnail.jpg" alt="" width="1280" height="720" />
+				</button>
 			</section>
 
 			<!-- Work -->
-			<section id="work"></section>
+			<section id="work">
+				<h2>Short-form content</h2>
+				<div class="grid shorts"></div>
+			</section>
 
 			<!-- Services -->
 			<section id="about">
@@ -105,7 +114,41 @@
 			<section id="socials">
 				<h2>Check out my socials</h2>
 				<p>See more of my work:</p>
-				<p id="contact"></p>
+				<div class="links">
+					<a
+						class="btn"
+						href="https://www.tiktok.com/@mohthoughtss"
+						target="_blank"
+						rel="noopener"
+						><img
+							src="logos/tiktok.svg"
+							alt=""
+							onerror="this.remove()"
+						/>Talking heads on TikTok</a
+					>
+					<a
+						class="btn"
+						href="https://www.instagram.com/mohthoughts/"
+						target="_blank"
+						rel="noopener"
+						><img
+							src="logos/instagram.svg"
+							alt=""
+							onerror="this.remove()"
+						/>Talking heads on Instagram</a
+					>
+					<a
+						class="btn"
+						href="https://www.instagram.com/moh.visulas/"
+						target="_blank"
+						rel="noopener"
+						><img
+							src="logos/instagram.svg"
+							alt=""
+							onerror="this.remove()"
+						/>Hobby edits on Instagram</a
+					>
+				</div>
 			</section>
 
 			<!-- Contact -->
@@ -118,6 +161,6 @@
 				<p>bouguezine.mohamed@gmail.com</p>
 			</section>
 		</main>
-		<script src="script.js"></script>
+		<script src="script.js" defer></script>
 	</body>
 </html>

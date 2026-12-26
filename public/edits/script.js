@@ -1,110 +1,85 @@
 // Fill these in
-const reel = "videos/showreel.mp4"; // e.g. "videos/showreel.mp4"
-// Vertical (9:16): two talking heads and one teaser
+const reel = "https://www.youtube.com/watch?v=Wev_e5ivUfM"; // your YouTube link
 const clips = [
 	"videos/talking-head-1.mp4",
 	"videos/talking-head-2.mp4",
 	"videos/recap-1.mp4",
-];
-// Horizontal (16:9): the recap
-const recap = "videos/recap-2.mp4";
-const links = {
-	"Talking heads on TikTok": "https://www.tiktok.com/@mohthoughtss",
-	"Talking heads on Instagram": "https://www.instagram.com/mohthoughts/",
-	"Hobby edits on Instagram": "https://www.instagram.com/moh.visulas/",
-};
+]; // vertical
+const recap = "videos/recap-2.mp4"; // horizontal
 
-function video(src) {
-	const v = document.createElement("video");
-	v.muted = true;
-	v.defaultMuted = true;
-	v.autoplay = true;
-	v.loop = true;
-	v.playsInline = true;
-	v.src = src;
-	return v;
+// Showreel: click the cover to play
+const box = document.getElementById("reel");
+const id = (reel.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/) ||
+	[])[1];
+if (id) {
+	box.addEventListener(
+		"click",
+		() => {
+			const frame = document.createElement("iframe");
+			Object.assign(frame, {
+				title: "Showreel",
+				allow: "autoplay; encrypted-media; picture-in-picture",
+				allowFullscreen: true,
+				referrerPolicy: "strict-origin-when-cross-origin",
+				src: `https://www.youtube.com/embed/${id}?autoplay=1&playsinline=1&rel=0`,
+			});
+			const holder = document.createElement("div");
+			holder.id = "reel";
+			holder.append(frame);
+			box.replaceWith(holder);
+		},
+		{ once: true },
+	);
 }
-if (reel) {
-	const v = video(reel);
-	document.getElementById("reel").replaceChildren(v);
-	const b = document.getElementById("play");
-	b.hidden = false;
-	b.onclick = () => {
-		v.loop = false;
-		v.currentTime = 0;
-		v.muted = false;
-		v.play();
-	};
-	v.onended = () => {
-		v.muted = true;
-		v.loop = true;
-		v.play();
-	};
-}
-{
-	const h = document.createElement("h2");
-	h.textContent = "Short-form content";
-	const g = document.createElement("div");
-	g.className = "grid shorts";
-	for (const src of [...clips, recap]) {
-		const f = document.createElement("div");
-		f.className = "frame";
-		f.append(src ? video(src) : "Clip coming soon");
-		g.append(f);
-	}
-	g.lastChild.classList.add("wide");
-	document.getElementById("work").append(h, g);
-}
-const have = Object.entries(links).filter((l) => l[1]);
-if (have.length) {
-	const p = document.getElementById("contact");
-	p.textContent = "";
-	for (const [n, u] of have) {
-		const a = document.createElement("a");
-		a.className = "btn";
-		a.textContent = n;
-		const icon = n.includes("TikTok")
-			? "tiktok"
-			: n.includes("Instagram")
-				? "instagram"
-				: "";
-		if (icon) {
-			const i = new Image();
-			i.alt = "";
-			i.onerror = () => i.remove();
-			i.src = "logos/" + icon + ".svg";
-			a.prepend(i);
-		}
-		a.href = u;
-		a.target = "_blank";
-		a.rel = "noopener";
-		p.append(a, " ");
-	}
-	p.style.cssText = "display:flex;flex-wrap:wrap;gap:.6rem";
-}
+
+// Clips: silent loop, loaded and played only while on screen
+const watcher = new IntersectionObserver(
+	(entries) =>
+		entries.forEach(({ target, isIntersecting }) => {
+			if (isIntersecting) target.play().catch(() => {});
+			else target.pause();
+		}),
+	{ threshold: 0.25 },
+);
+
+const grid = document.querySelector(".shorts");
+[...clips, recap].forEach((src, i) => {
+	const frame = document.createElement("div");
+	frame.className = i === clips.length ? "frame wide" : "frame";
+	const video = document.createElement("video");
+	Object.assign(video, {
+		muted: true,
+		loop: true,
+		playsInline: true,
+		preload: "none",
+		src,
+	});
+	frame.append(video);
+	grid.append(frame);
+	watcher.observe(video);
+});
+
+// Scroll timeline
+const playhead = document.getElementById("playhead");
 addEventListener(
 	"scroll",
 	() => {
-		const d = document.documentElement;
-		document.getElementById("playhead").style.width =
-			(100 * scrollY) / (d.scrollHeight - innerHeight || 1) + "%";
+		const max = document.documentElement.scrollHeight - innerHeight;
+		playhead.style.width = `${max > 0 ? (scrollY / max) * 100 : 0}%`;
 	},
 	{ passive: true },
 );
-if (
-	"IntersectionObserver" in window &&
-	!matchMedia("(prefers-reduced-motion: reduce)").matches
-) {
-	const io = new IntersectionObserver((es) =>
-		es.forEach((e) => {
-			if (e.isIntersecting) {
-				e.target.classList.remove("wait");
-				io.unobserve(e.target);
-			}
-		}),
-	);
-	document.querySelectorAll("main h2, .grid").forEach((el) => {
-		el.classList.add("reveal", "wait");
-		io.observe(el);
-	});
-}
+
+// Fade sections in
+const fader = new IntersectionObserver((entries) =>
+	entries.forEach((entry) => {
+		if (entry.isIntersecting) {
+			entry.target.classList.remove("wait");
+			fader.unobserve(entry.target);
+		}
+	}),
+);
+document.querySelectorAll("main > section:not(.hero)").forEach((section) => {
+	section.classList.add("reveal", "wait");
+	fader.observe(section);
+});
